@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Penerapan Matematika dalam Teknologi Informasi</title>
+<meta name="claude:search" content="Modul web interaktif tentang penerapan matematika dalam teknologi informasi: matematika diskret, aljabar linear, kalkulus, probabilitas, teori bilangan, teori informasi, basis data, dan teori antrean. Setiap bab menampilkan rumus dengan notasi matematika, dilengkapi lab mini untuk mencoba enkripsi RSA dan menghitung waktu tunggu server. Bergaya meja lab dengan warna berbeda tiap cabang matematika.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" defer></script>
+<style>
+:root{--bg:#eef2ef;--card:#fff;--ink:#182230;--mute:#566174;--line:#d3dbd6;--c1:#2350d8;--c2:#0f8f7a;--c3:#e08a00;--c4:#d93f74;--c5:#7a4ad8;--c6:#2a7fb0;--soft:#e4ebff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101722;--card:#18222f;--ink:#e9eef6;--mute:#9aa7ba;--line:#2b394b;--c1:#7c9bff;--c2:#3cc9ae;--c3:#ffc43d;--c4:#ff6f9e;--c5:#b89bff;--c6:#6cc4f0;--soft:#1f2c48;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101722;--card:#18222f;--ink:#e9eef6;--mute:#9aa7ba;--line:#2b394b;--c1:#7c9bff;--c2:#3cc9ae;--c3:#ffc43d;--c4:#ff6f9e;--c5:#b89bff;--c6:#6cc4f0;--soft:#1f2c48;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 50px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "IBM Plex Sans",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+h1,h2,h3,nav a{font-family:Unbounded,system-ui,sans-serif;letter-spacing:-.01em}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+header{padding:60px 0 30px}
+h1{font-size:clamp(1.9rem,5.5vw,3.3rem);line-height:1.1;margin:0 0 16px;min-height:2.3em}
+.who{display:flex;gap:10px;flex-wrap:wrap}.who span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:.92rem}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-block:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+nav a{display:inline-block;padding:11px 10px;color:var(--mute);text-decoration:none;font-size:.78rem}nav a:hover{color:var(--c1)}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+section>h2{font-size:1.45rem;margin:0 0 8px;padding-left:14px;border-left:6px solid var(--k,var(--c1))}
+h3{font-size:1rem;margin:22px 0 4px;color:var(--k,var(--c1))}
+p,li{max-width:70ch}
+.f{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--k,var(--c1));border-radius:6px 6px 14px 14px;padding:12px 16px;margin:12px 0;overflow-x:auto}
+.f small{display:block;color:var(--mute);text-align:center;font-style:italic}
+.key{background:var(--soft);border-radius:14px;padding:16px 20px;margin:16px 0}
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:var(--card);border:2px dashed var(--k);border-radius:16px;padding:18px;margin:16px 0}
+@media(max-width:700px){.lab{grid-template-columns:1fr}}
+label{display:block;font-size:.88rem;color:var(--mute);margin-top:8px}
+input[type=range]{width:100%;accent-color:var(--k)}
+.out{font-family:Unbounded,sans-serif;font-size:1.05rem;color:var(--k);margin-top:8px}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px;background:var(--card);font-size:.93rem}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}th{background:var(--soft)}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.paths div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.paths b{font-family:Unbounded,sans-serif;font-size:.9rem}
+:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
+.qq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.qq button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:.95rem;cursor:pointer}
+.qq button.ok{border-color:var(--c2);background:color-mix(in srgb,var(--c2) 18%,var(--card))}.qq button.no{border-color:var(--c4);background:color-mix(in srgb,var(--c4) 18%,var(--card))}
+.fb{font-size:.92rem;color:var(--mute);min-height:1.3em}
+.score{font-family:Unbounded,sans-serif;font-size:1.2rem;color:var(--c1);margin-top:14px}
+footer{padding:30px 0;color:var(--mute);font-size:.9rem}
+</style>
+</head>
+<body>
+<header class="wrap">
+<h1 id="title">Shqhudsdq Pdwhpdwlnd godp Whnqrorjl Lqirupdvl</h1>
+<p>Tinjauan cabang matematika, rumus resminya, dan penerapannya pada rekayasa perangkat lunak, keamanan siber, kecerdasan buatan, grafika, basis data, dan jaringan.</p>
+<div class="who"><span>Nama: <b>Miseri Aprilina Cordiaz Zebua</b></span><span>NIM: <b>232601049</b></span></div>
+</header>
+<nav><div class="wrap"><a href="#s1">Pendahuluan</a><a href="#s2">Diskret</a><a href="#s3">Aljabar Linear</a><a href="#s4">Kalkulus</a><a href="#s5">Probabilitas</a><a href="#s6">Teori Bilangan</a><a href="#s7">Informasi &amp; Data</a><a href="#s8">Ringkasan</a><a href="#s9">Penutup</a><a href="#kuis">Kuis</a></div></nav>
+<main class="wrap">
+
+<section id="s1"><h2>1. Pendahuluan: matematika sebagai fondasi komputasi</h2>
+<p>Teknologi Informasi adalah ilmu tentang pemrosesan, penyimpanan, transmisi, dan pengamanan informasi secara otomatis dengan mesin komputasi. Di balik aplikasi, gim beresolusi tinggi, perbankan digital, hingga AI generatif, terdapat struktur abstrak yang dibangun di atas prinsip matematika.</p>
+<p>Komputer bekerja dengan logika biner (0 dan 1), wujud langsung dari aljabar Boolean. Agar perangkat lunak cepat, aman, dan cerdas, dibutuhkan cabang matematika tingkat lanjut.</p>
+<div class="key"><b>Inti keterkaitan:</b> matematika menyediakan bahasa formal untuk memodelkan masalah nyata menjadi simbol yang dapat dieksekusi mesin, sekaligus alat ukur untuk membuktikan kebenaran, keamanan, dan efisiensi solusi komputasi.</div></section>
+
+<section id="s2" style="--k:var(--c1)"><h2>2. Matematika diskret: tulang punggung ilmu komputer</h2>
+<p>Mempelajari objek terpisah dan dapat dicacah, seperti bilangan bulat, graf, dan pernyataan logika. Karena komputer menyimpan data dalam bit, cabang ini menjadi landasan perangkat keras dan algoritma.</p>
+<h3>2.1 Logika proposisional dan aljabar Boolean</h3>
+<p>Gerbang logika (AND, OR, NOT, XOR, NAND) pada CPU/GPU dirancang dengan penyederhanaan ekspresi Boolean agar transistor dan daya minimal. Verifikasi formal perangkat lunak bergantung pada ekuivalensi logika:</p>
+<div class="f">\[\neg(P\wedge Q)\equiv(\neg P)\vee(\neg Q)\qquad \neg(P\vee Q)\equiv(\neg P)\wedge(\neg Q)\]<small>Hukum De Morgan</small></div>
+<h3>2.2 Teori graf</h3>
+<p>Graf \(G=(V,E)\) terdiri atas himpunan simpul \(V\) dan sisi \(E\). Peta digital memakai algoritma Dijkstra; media sosial dan protokol perutean seperti OSPF memakai graf untuk jalur paket paling efisien.</p>
+<div class="f">\[d(v)=\min\big(d(v),\ d(u)+w(u,v)\big)\]<small>Relaksasi lintasan terpendek Dijkstra</small></div>
+<h3>2.3 Kombinatorika dan kompleksitas algoritma</h3>
+<p>Kombinatorika menghitung ruang kemungkinan sandi terhadap serangan brute-force, sedangkan laju waktu eksekusi diukur dengan notasi Big-O:</p>
+<div class="f">\[O(1)<O(\log_2 n)<O(n)<O(n\log n)<O(n^2)<O(2^n)\]<small>Hierarki kompleksitas waktu</small></div></section>
+
+<section id="s3" style="--k:var(--c2)"><h2>3. Aljabar linear: bahasa data multidimensi dan grafika</h2>
+<p>Mempelajari vektor, matriks, ruang vektor, dan transformasi linear. Gambar, audio, teks, hingga parameter AI direpresentasikan sebagai matriks atau tensor.</p>
+<h3>3.1 Kecerdasan buatan dan deep learning</h3>
+<p>Dalam NLP dan mesin pencari vektor, kemiripan makna dua vektor embedding dihitung dengan kesamaan kosinus. Setiap lapisan jaringan saraf melakukan transformasi afin lalu fungsi aktivasi.</p>
+<div class="f">\[\cos\theta=\frac{A\cdot B}{\|A\|\,\|B\|}=\frac{\sum_{i=1}^{n}A_iB_i}{\sqrt{\sum_{i=1}^{n}A_i^2}\cdot\sqrt{\sum_{i=1}^{n}B_i^2}}\]<small>Cosine similarity</small></div>
+<div class="f">\[y=\sigma(W\cdot x+b)\]<small>Propagasi maju satu lapisan</small></div>
+<h3>3.2 Grafika 3D dan visi komputer</h3>
+<p>Rotasi titik pada mesin gim seperti Unity atau Unreal Engine memakai perkalian matriks transformasi:</p>
+<div class="f">\[\begin{bmatrix}x'\\y'\end{bmatrix}=\begin{bmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}\]<small>Matriks rotasi</small></div>
+<h3>3.3 PageRank</h3>
+<p>Google memodelkan tautan web sebagai matriks stokastik dan mencari vektor eigen dominan untuk menentukan otoritas halaman:</p>
+<div class="f">\[PR(u)=\frac{1-d}{N}+d\sum_{v\in B_u}\frac{PR(v)}{L(v)}\]<small>\(d\) = damping factor (0,85), \(N\) = total halaman, \(L(v)\) = jumlah tautan keluar</small></div></section>
+
+<section id="s4" style="--k:var(--c3)"><h2>4. Kalkulus dan optimasi numerik</h2>
+<p>Kalkulus berperan saat komputer mencari solusi optimal dari jutaan parameter yang berubah kontinu.</p>
+<h3>4.1 Gradient descent</h3>
+<p>Parameter \(\theta\) diperbarui berlawanan arah gradien fungsi kerugian \(J(\theta)\) dengan laju pembelajaran \(\alpha\):</p>
+<div class="f">\[\theta_{t+1}=\theta_t-\alpha\cdot\nabla_\theta J(\theta_t)\]</div>
+<h3>4.2 Transformasi Fourier</h3>
+<p>Mengubah sinyal waktu \(f(t)\) ke domain frekuensi \(F(\omega)\); dasar kompresi MP3, pengenalan suara, serta Wi-Fi dan 5G.</p>
+<div class="f">\[F(\omega)=\int_{-\infty}^{\infty}f(t)\,e^{-i\omega t}\,dt\]</div></section>
+
+<section id="s5" style="--k:var(--c4)"><h2>5. Probabilitas dan statistika</h2>
+<p>Data nyata selalu mengandung ketidakpastian. Probabilitas dan statistika membuat sistem TI mampu memutuskan berdasarkan data.</p>
+<h3>Filter spam (Teorema Bayes)</h3>
+<div class="f">\[P(A\mid B)=\frac{P(B\mid A)\cdot P(A)}{P(B)}\]<small>Fondasi Naive Bayes Classifier</small></div>
+<h3>Deteksi anomali (distribusi normal)</h3>
+<p>Perbankan memodelkan transaksi normal dengan distribusi Gauss untuk mendeteksi pencilan sebagai indikasi penipuan.</p>
+<div class="f">\[f(x)=\frac{1}{\sigma\sqrt{2\pi}}\,e^{-\frac12\left(\frac{x-\mu}{\sigma}\right)^2}\]</div></section>
+
+<section id="s6" style="--k:var(--c5)"><h2>6. Teori bilangan: pilar keamanan siber</h2>
+<p>HTTPS/TLS, tanda tangan digital, dan mata uang kripto dilindungi aritmetika modular dan kurva eliptik.</p>
+<h3>6.1 RSA</h3>
+<p>Memakai \(n=p\cdot q\) dari dua bilangan prima, kunci publik \(e\), dan kunci privat \(d\) dengan \(e\cdot d\equiv1\pmod{\varphi(n)}\).</p>
+<div class="f">\[c\equiv m^e\pmod n\qquad m\equiv c^d\pmod n\]</div>
+<div class="lab"><div><b>Lab RSA mini</b><p style="margin:4px 0;font-size:.92rem">\(p=5,\ q=11,\ n=55,\ \varphi(n)=40,\ e=3,\ d=27\)</p><label>Pesan \(m\): <b id="mv"></b></label><input type="range" id="m" min="2" max="54" value="9"></div>
+<div><div class="out" id="rsa"></div></div></div>
+<h3>6.2 Kurva eliptik (ECC)</h3>
+<div class="f">\[y^2\equiv x^3+ax+b\pmod p\]<small>Dipakai di TLS 1.3, Bitcoin, dan ECDSA</small></div></section>
+
+<section id="s7" style="--k:var(--c6)"><h2>7. Teori informasi, basis data, dan jaringan</h2>
+<h3>7.1 Entropi Shannon</h3>
+<p>Batas teoretis rata-rata bit minimum untuk mengodekan sumber informasi; dasar kompresi ZIP dan PNG.</p>
+<div class="f">\[H(X)=-\sum_{i=1}^{n}P(x_i)\log_2P(x_i)\]</div>
+<h3>7.2 Aljabar relasional (SQL)</h3>
+<p>Kueri SQL diterjemahkan ke operator proyeksi \(\pi\), seleksi \(\sigma\), dan gabungan \(\bowtie\):</p>
+<div class="f">\[\pi_{\text{nama, email}}\big(\sigma_{\text{status='aktif'}}(\text{Pengguna}\bowtie\text{Pesanan})\big)\]</div>
+<h3>7.3 Teori antrean M/M/1</h3>
+<div class="f">\[W=\frac{1}{\mu-\lambda},\qquad \rho=\frac{\lambda}{\mu}<1\]</div>
+<div class="lab"><div><b>Lab beban server</b><label>Laju kedatangan \(\lambda\): <b id="lv"></b> permintaan/detik</label><input type="range" id="l" min="1" max="99" value="60"><p style="font-size:.9rem;color:var(--mute)">Laju layanan \(\mu=100\) permintaan/detik</p></div>
+<div><div class="out" id="q"></div></div></div></section>
+
+<section id="s8"><h2>8. Ringkasan pemetaan</h2>
+<div class="tbl"><table><tr><th>Cabang matematika</th><th>Konsep &amp; alat utama</th><th>Penerapan nyata di TI</th></tr>
+<tr><td>Matematika Diskret</td><td>Logika Boolean, graf, himpunan, kombinatorika, Big-O</td><td>Sirkuit CPU, rute Google Maps, jejaring sosial, kompleksitas algoritma</td></tr>
+<tr><td>Aljabar Linear</td><td>Vektor, matriks, tensor, nilai eigen, SVD/PCA</td><td>Deep learning (LLM), grafika 3D &amp; gim, pemrosesan citra, PageRank</td></tr>
+<tr><td>Kalkulus &amp; Optimasi</td><td>Turunan parsial, gradien, integral, Fourier</td><td>Pelatihan AI, simulasi fisika gim, kompresi MP3 &amp; sinyal 5G</td></tr>
+<tr><td>Probabilitas &amp; Statistika</td><td>Teorema Bayes, distribusi peluang, uji hipotesis, Markov</td><td>Filter spam, deteksi penipuan, A/B testing, kendaraan otonom</td></tr>
+<tr><td>Teori Bilangan &amp; Aljabar</td><td>Bilangan prima, aritmetika modular, kurva eliptik</td><td>HTTPS/SSL, RSA, ECC, tanda tangan digital, hash &amp; blockchain</td></tr>
+<tr><td>Teori Informasi &amp; Antrean</td><td>Entropi Shannon, aljabar relasional, proses stokastik</td><td>Kompresi ZIP/PNG, optimasi kueri SQL, load balancing cloud</td></tr></table></div></section>
+
+<section id="s9"><h2>9. Penutup dan panduan belajar</h2>
+<div class="paths">
+<div style="border-top:4px solid var(--c1)"><b>Perangkat lunak &amp; backend</b><p>Matematika diskret (logika, struktur data, graf, kompleksitas) dan aljabar relasional.</p></div>
+<div style="border-top:4px solid var(--c2)"><b>Data science &amp; AI</b><p>Aljabar linear, kalkulus multivariabel, probabilitas dan statistika.</p></div>
+<div style="border-top:4px solid var(--c5)"><b>Keamanan siber</b><p>Teori bilangan, aritmetika modular, aljabar abstrak, kriptografi.</p></div>
+<div style="border-top:4px solid var(--c3)"><b>Game &amp; grafika</b><p>Aljabar linear 3D, trigonometri, geometri analitik, kalkulus untuk fisika.</p></div>
+</div></section>
+
+<section id="kuis"><h2>Kuis: uji pemahamanmu</h2>
+<p>Pilih satu jawaban di tiap soal. Skor muncul di bawah.</p>
+<div id="quiz"></div><div class="score" id="sc"></div></section>
+</main>
+<footer class="wrap">Disusun oleh Miseri Aprilina Cordiaz Zebua, NIM 232601049. Modul Pembelajaran Ilmu Komputer &amp; Teknologi Informasi.</footer>
+<script>
+const $=i=>document.getElementById(i);
+const sh=(s,k)=>s.replace(/[a-z]/gi,c=>{const b=c<='Z'?65:97;return String.fromCharCode((c.charCodeAt(0)-b+k+26)%26+b)});
+const T='Penerapan Matematika dalam Teknologi Informasi';
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)$('title').textContent=T;else{let s=0;const iv=setInterval(()=>{s++;$('title').textContent=T.slice(0,s)+sh(T.slice(s),3);if(s>=T.length)clearInterval(iv)},45)}
+const pm=(b,e,n)=>{let r=1;b%=n;while(e>0){if(e&1)r=r*b%n;b=b*b%n;e>>=1}return r};
+function rsa(){const m=+$('m').value,c=pm(m,3,55);$('mv').textContent=m;$('rsa').innerHTML='Enkripsi: '+m+'³ mod 55 = '+c+'<br>Dekripsi: '+c+'²⁷ mod 55 = '+pm(c,27,55)}
+$('m').oninput=rsa;rsa();
+function q(){const l=+$('l').value,w=1/(100-l);$('lv').textContent=l;$('q').innerHTML='Utilisasi ρ = '+(l/100).toFixed(2)+'<br>Waktu tunggu W = '+(w*1000).toFixed(1)+' ms'}
+$('l').oninput=q;q();
+const Q=[
+['Komputer digital bekerja dengan logika biner 0 dan 1. Ini wujud langsung dari…',['Kalkulus integral','Aljabar Boolean','Teori antrean','Distribusi normal'],1,'Bit 0 dan 1 serta gerbang logika adalah aljabar Boolean.'],
+['Menurut Hukum De Morgan, \\(\\neg(P\\wedge Q)\\) ekuivalen dengan…',['\\((\\neg P)\\wedge(\\neg Q)\\)','\\(P\\vee Q\\)','\\((\\neg P)\\vee(\\neg Q)\\)','\\(\\neg P\\Rightarrow Q\\)'],2,'Negasi konjungsi menjadi disjungsi dari negasi masing-masing.'],
+['Algoritma Dijkstra pada peta digital termasuk penerapan…',['Teori graf','Transformasi Fourier','Teorema Bayes','Kurva eliptik'],0,'Jalan dimodelkan sebagai graf \\(G=(V,E)\\) berbobot.'],
+['Urutan kompleksitas yang benar dari tercepat ke terlambat adalah…',['\\(O(n)<O(\\log_2 n)<O(2^n)\\)','\\(O(\\log_2 n)<O(n\\log n)<O(n^2)\\)','\\(O(n^2)<O(n)<O(1)\\)','\\(O(2^n)<O(n^2)<O(n)\\)'],1,'Hierarkinya: \\(O(1)<O(\\log_2 n)<O(n)<O(n\\log n)<O(n^2)<O(2^n)\\).'],
+['Rumus untuk mengukur kemiripan makna dua vektor embedding pada NLP adalah…',['Entropi Shannon','Cosine similarity','PageRank','Gradient descent'],1,'\\(\\cos\\theta=\\frac{A\\cdot B}{\\|A\\|\\|B\\|}\\).'],
+['Pada rumus PageRank, nilai damping factor \\(d\\) yang umum dipakai adalah…',['0,15','0,5','0,85','1'],2,'Damping factor \\(d=0{,}85\\).'],
+['Dalam gradient descent \\(\\theta_{t+1}=\\theta_t-\\alpha\\nabla_\\theta J(\\theta_t)\\), simbol \\(\\alpha\\) adalah…',['Fungsi kerugian','Bias','Laju pembelajaran','Jumlah halaman'],2,'\\(\\alpha\\) adalah learning rate.'],
+['Transformasi Fourier menjadi dasar teknologi berikut, kecuali…',['Kompresi MP3','Pengenalan suara','Sinyal Wi-Fi dan 5G','Optimasi kueri SQL'],3,'Kueri SQL memakai aljabar relasional, bukan Fourier.'],
+['Filter spam berbasis Naive Bayes Classifier memakai rumus…',['\\(P(A\\mid B)=\\frac{P(B\\mid A)P(A)}{P(B)}\\)','\\(W=\\frac{1}{\\mu-\\lambda}\\)','\\(y^2\\equiv x^3+ax+b\\)','\\(c\\equiv m^e\\pmod n\\)'],0,'Itu Teorema Bayes.'],
+['Pada RSA, kunci publik \\(e\\) dan kunci privat \\(d\\) harus memenuhi…',['\\(e+d=n\\)','\\(e\\cdot d\\equiv1\\pmod{\\varphi(n)}\\)','\\(e=d\\)','\\(n=e\\cdot d\\)'],1,'\\(e\\cdot d\\equiv1\\pmod{\\varphi(n)}\\), dengan \\(n=p\\cdot q\\).'],
+['Kriptografi kurva eliptik (ECC) dipakai pada…',['Kompresi PNG','Bitcoin dan TLS 1.3','Mesin gim Unity','Load balancing'],1,'ECC dipakai di TLS 1.3, Bitcoin, dan ECDSA.'],
+['Pada antrean M/M/1, sistem stabil jika utilisasi \\(\\rho=\\lambda/\\mu\\)…',['\\(>1\\)','\\(=2\\)','\\(<1\\)','\\(=0\\)'],2,'Jika \\(\\rho\\ge1\\), antrean terus menumpuk.'],
+['Mahasiswa yang ingin menekuni keamanan siber sebaiknya mendalami…',['Teori bilangan dan kriptografi','Trigonometri dan geometri','Statistika saja','Aljabar relasional saja'],0,'Jalur keamanan siber: teori bilangan, aritmetika modular, aljabar abstrak, kriptografi.']];
+const qz=$('quiz'),done={};let sk=0;
+qz.innerHTML=Q.map((x,i)=>`<div class="qq"><p><b>${i+1}.</b> ${x[0]}</p>${x[1].map((o,j)=>`<button data-q="${i}" data-j="${j}">${o}</button>`).join('')}<div class="fb" id="f${i}"></div></div>`).join('');
+const upS=()=>{const n=Object.keys(done).length;$('sc').textContent='Skor: '+sk+' / '+Q.length+(n==Q.length?(sk>=11?' — Luar biasa!':sk>=8?' — Bagus!':' — Coba ulangi materinya ya.'):'')};upS();
+qz.onclick=e=>{const t=e.target.closest('button');if(!t)return;const i=+t.dataset.q,j=+t.dataset.j;if(i in done)return;done[i]=1;const x=Q[i],bs=t.parentNode.querySelectorAll('button');bs[x[2]].className='ok';if(j!=x[2])t.className='no';else sk++;const f=$('f'+i);f.innerHTML=(j==x[2]?'Tepat! ':'Belum tepat. ')+x[3];upS();if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([f])};
+</script>
+</body>
+</html>
